@@ -1,0 +1,84 @@
+{
+  "name": "@vehicleimagery/strapi-plugin-vehicleimagery",
+  "version": "1.0.0",
+  "description": "Strapi custom field for car images: choose a car, a paint color and a view, and get the image from the Vehicle Imagery API.",
+  "keywords": [
+    "strapi",
+    "strapi-plugin",
+    "custom-field",
+    "car-images",
+    "vehicle-images",
+    "automotive",
+    "vehicleimagery"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Vehicle Imagery",
+    "email": "github@vehicleimagery.com",
+    "url": "https://vehicleimagery.com/"
+  },
+  "homepage": "https://vehicleimagery.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vehicleimagery/strapi-plugin-vehicleimagery.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vehicleimagery/strapi-plugin-vehicleimagery/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "commonjs",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "source": "./admin/src/index.js",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "source": "./server/src/index.js",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "strapi-plugin build",
+    "verify": "strapi-plugin verify",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && npm run verify"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "vehicleimagery",
+    "displayName": "Vehicle Imagery",
+    "description": "Custom field for car images by brand, model, year, paint color and view."
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "@strapi/strapi": "^5.0.0",
+    "@strapi/utils": "^5.0.0",
+    "react": "^17.0.0 || ^18.0.0",
+    "react-intl": "^6.0.0"
+  },
+  "devDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "@strapi/sdk-plugin": "^6.1.1",
+    "@strapi/strapi": "^5.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-intl": "^6.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  }
+}
